@@ -1,0 +1,173 @@
+/* pages/category/category.wxss */
+
+.container {
+  min-height: 100vh;
+  background: var(--bg-color);
+}
+
+/* 头部 */
+.header {
+  padding: 40rpx 24rpx 24rpx;
+  background: var(--card-bg);
+}
+
+.header .title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.header .subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-light);
+  margin-top: 8rpx;
+}
+
+/* 分类网格 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  padding: 24rpx;
+  background: var(--card-bg);
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 24rpx;
+  background: #F8F8F8;
+  border-radius: 20rpx;
+  transition: all 0.2s ease;
+}
+
+.category-card.active {
+  background: var(--primary-color);
+}
+
+.category-card.active .name,
+.category-card.active .count {
+  color: #fff;
+}
+
+.category-card .icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 12rpx;
+}
+
+.category-card .name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.category-card .count {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 6rpx;
+}
+
+/* 地点列表 */
+.poi-section {
+  padding: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.section-header .count {
+  font-size: 26rpx;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+.poi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.poi-item {
+  display: flex;
+  background: var(--card-bg);
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+}
+
+.poi-item .cover {
+  width: 180rpx;
+  height: 140rpx;
+  background: #F0F0F0;
+  flex-shrink: 0;
+}
+
+.poi-item .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16rpx;
+}
+
+.poi-item .name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poi-item .address {
+  font-size: 22rpx;
+  color: var(--text-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poi-item .meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.poi-item .distance {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.poi-item .tags {
+  display: flex;
+  gap: 6rpx;
+}
+
+.poi-item .tags .tag {
+  padding: 4rpx 8rpx;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  background: #F5F5F5;
+  color: var(--text-secondary);
+}
+
+.poi-item .tags .tag-success {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.poi-item .tags .tag-blue {
+  background: #E3F2FD;
+  color: #2196F3;
+}

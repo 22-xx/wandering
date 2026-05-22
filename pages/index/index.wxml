@@ -1,0 +1,91 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 顶部定位 -->
+  <view class="header">
+    <view class="location" bindtap="goToChooseLocation">
+      <text class="loc-icon">📍</text>
+      <text class="city">{{city || '点击定位'}}{{address ? '-' + address : ''}}</text>
+      <text class="refresh-hint">▼</text>
+    </view>
+    <view class="mode-switch">
+      <view class="switch-item {{viewMode === 'list' ? 'active' : ''}}" bindtap="switchView" data-mode="list">
+        <text>☰</text>
+      </view>
+      <view class="switch-item {{viewMode === 'map' ? 'active' : ''}}" bindtap="switchView" data-mode="map">
+        <text>🗺</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view class="categories" scroll-x="{{true}}" enhanced show-scrollbar="{{false}}">
+    <view class="category-list">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+        bindtap="selectCategory"
+        data-id="{{item.id}}"
+      >
+        <text class="cat-icon">{{item.icon}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 列表模式 -->
+  <view wx:if="{{viewMode === 'list'}}" class="poi-list">
+    <view wx:if="{{loading}}" class="loading">
+      <text>搜索中...</text>
+    </view>
+    <block wx:else>
+      <view
+        wx:for="{{poiList}}"
+        wx:key="id"
+        class="poi-card"
+        bindtap="goToDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="cover-placeholder">
+          <text class="placeholder-text">{{item.title[0]}}</text>
+        </view>
+        <view class="info">
+          <view class="top">
+            <text class="name">{{item.title}}</text>
+            <text class="distance">{{item.distance}}</text>
+          </view>
+          <view class="address">{{item.address}}</view>
+          <view class="bottom">
+            <view class="tags">
+              <text wx:for="{{item.tags}}" wx:key="*" wx:for-item="tag" class="tag {{tag.class}}">{{tag.name}}</text>
+            </view>
+            <view class="score" wx:if="{{item.score}}">
+              <text class="star">★</text>
+              <text>{{item.score}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{poiList.length === 0}}" class="empty">
+        <text>📍</text>
+        <text class="empty-text">附近还没有收录地点</text>
+        <text class="hint">换个地方试试？</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 地图模式 -->
+  <view wx:if="{{viewMode === 'map'}}" class="map-container">
+    <map
+      id="map"
+      class="map"
+      latitude="{{mapCenter.lat}}"
+      longitude="{{mapCenter.lng}}"
+      scale="{{14}}"
+      markers="{{markers}}"
+      bindmarkertap="onMarkerTap"
+      show-location
+      enable-overlap
+    />
+  </view>
+</view>

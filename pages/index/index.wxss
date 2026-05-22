@@ -1,0 +1,285 @@
+/* pages/index/index.wxss */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-color);
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  background: var(--card-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  flex: 1;
+  overflow: hidden;
+}
+
+.loc-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.location .city {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.refresh-hint {
+  font-size: 20rpx;
+  color: var(--text-light);
+}
+
+.mode-switch {
+  display: flex;
+  background: #F0F0F0;
+  border-radius: 40rpx;
+  padding: 6rpx;
+}
+
+.switch-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 56rpx;
+  border-radius: 32rpx;
+  font-size: 32rpx;
+  transition: all 0.2s ease;
+}
+
+.switch-item.active {
+  background: var(--card-bg);
+  box-shadow: var(--shadow-light);
+}
+
+/* 分类 */
+.categories {
+  background: var(--card-bg);
+  white-space: nowrap;
+  padding-bottom: 16rpx;
+}
+
+.category-list {
+  display: flex;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 16rpx 28rpx;
+  border-radius: 32rpx;
+  background: #F5F5F5;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.category-item.active {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.cat-icon {
+  font-size: 36rpx;
+}
+
+.category-item text {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.category-item.active text {
+  color: #fff;
+}
+
+/* POI 列表 */
+.poi-list {
+  flex: 1;
+  padding: 16rpx;
+  overflow-y: auto;
+}
+
+.poi-card {
+  display: flex;
+  background: var(--card-bg);
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+  transition: transform 0.2s ease;
+}
+
+.poi-card:active {
+  transform: scale(0.98);
+}
+
+.cover-placeholder {
+  flex-shrink: 0;
+  width: 180rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #E8E8E8 0%, #D0D0D0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-text {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #999;
+}
+
+.poi-card .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16rpx;
+}
+
+.poi-card .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.poi-card .name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12rpx;
+}
+
+.poi-card .distance {
+  font-size: 22rpx;
+  color: var(--primary-color);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.poi-card .address {
+  font-size: 22rpx;
+  color: var(--text-light);
+  margin-top: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poi-card .bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.poi-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6rpx;
+}
+
+.poi-card .tags .tag {
+  padding: 4rpx 10rpx;
+  border-radius: 16rpx;
+  font-size: 20rpx;
+  background: #F5F5F5;
+  color: var(--text-secondary);
+}
+
+.poi-card .tags .tag-success {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.poi-card .tags .tag-blue {
+  background: #E3F2FD;
+  color: #2196F3;
+}
+
+.poi-card .tags .tag-orange {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.poi-card .tags .tag-pink {
+  background: #FCE4EC;
+  color: #E91E63;
+}
+
+.poi-card .score {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: #FF9800;
+}
+
+.poi-card .score .star {
+  font-size: 20rpx;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty .empty-text {
+  font-size: 28rpx;
+  color: var(--text-light);
+  margin-top: 16rpx;
+}
+
+.empty .hint {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 8rpx;
+}
+
+/* 地图模式 */
+.map-container {
+  flex: 1;
+  position: relative;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+/* 加载中 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80rpx;
+  color: var(--text-light);
+}

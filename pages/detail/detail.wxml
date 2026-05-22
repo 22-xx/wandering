@@ -1,0 +1,76 @@
+<!--detail.wxml-->
+<view class="container">
+  <!-- 封面图 -->
+  <view class="hero">
+    <image class="cover" src="{{poi.photoUrl || '/images/placeholder-cover.png'}}" mode="aspectFill" />
+    <view class="back" bindtap="goBack">
+      <image src="/images/back.png" mode="aspectFit" />
+    </view>
+  </view>
+
+  <!-- 主要信息 -->
+  <view class="main">
+    <view class="header">
+      <text class="title">{{poi.title}}</text>
+      <view class="collect-btn {{collected ? 'active' : ''}}" bindtap="toggleCollect">
+        <image src="{{collected ? '/images/heart-filled.png' : '/images/heart.png'}}" mode="aspectFit" />
+        <text>{{collected ? '已收藏' : '收藏'}}</text>
+      </view>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tags">
+      <view wx:for="{{poi.tags}}" wx:key="*" class="tag {{item.class}}">{{item.name}}</view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="info-list">
+      <view class="info-item">
+        <image class="icon" src="/images/location.png" mode="aspectFit" />
+        <view class="content">
+          <text class="label">地址</text>
+          <text class="value">{{poi.address}}</text>
+        </view>
+        <view class="action" bindtap="openMap">
+          <text>导航</text>
+        </view>
+      </view>
+
+      <view class="info-item">
+        <image class="icon" src="/images/time.png" mode="aspectFit" />
+        <view class="content">
+          <text class="label">营业时间</text>
+          <text class="value">{{poi.hours || '全天开放'}}</text>
+        </view>
+      </view>
+
+      <view class="info-item">
+        <image class="icon" src="/images/money.png" mode="aspectFit" />
+        <view class="content">
+          <text class="label">费用</text>
+          <text class="value">{{poi.price || '免费'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 简介 -->
+    <view class="section" wx:if="{{poi.intro}}">
+      <text class="section-title">关于这里</text>
+      <text class="intro">{{poi.intro}}</text>
+    </view>
+
+    <!-- 距离 -->
+    <view class="distance-card" wx:if="{{poi.distance}}">
+      <image src="/images/walk.png" mode="aspectFit" />
+      <text>距您 {{poi.distance}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer">
+    <view class="nav-btn" bindtap="openMap">
+      <image src="/images/nav.png" mode="aspectFit" />
+      <text>一键导航</text>
+    </view>
+  </view>
+</view>
